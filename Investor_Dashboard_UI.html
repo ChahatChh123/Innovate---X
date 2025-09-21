@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Dashboard - InnovateX</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+<script src="https://unpkg.com/lucide@latest"></script>    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles for a polished look */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f8fafc;
+        }
+        
+        /* Custom scrollbar for a better aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        /* A class for subtle card hover effects */
+        .card-hover-effect {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        /* Enhanced button styling */
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Styles for Modals */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            max-height: 80vh;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="flex h-screen">
+        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col">
+            <div class="p-6 flex items-center gap-3 border-b border-slate-200">
+                <img src="https://placehold.co/40x40/2563eb/ffffff?text=IX" alt="Platform Logo" class="w-10 h-10 rounded-lg">
+                <h1 class="text-xl font-bold text-slate-900">InnovateX</h1>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium bg-blue-50 text-blue-700 rounded-lg">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="briefcase"></i> My Portfolio
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="star"></i> Watchlist
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="search-check"></i> Due Diligence
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="bar-chart-2"></i> Analytics
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200">
+                 <div class="flex items-center gap-3 mb-4">
+                    <img src="https://i.pravatar.cc/150?u=alex" alt="Alex Nguyen" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Alex Nguyen</p>
+                        <a href="#" class="text-xs text-slate-500 hover:text-blue-600">View profile</a>
+                    </div>
+                </div>
+                <a href="login.html" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+                    <i data-lucide="log-out"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-7xl mx-auto">
+                <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900">Welcome back, Alex!</h2>
+                        <p class="text-slate-500 mt-1">Here's your investment overview for today.</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-4 md:mt-0 w-full md:w-auto">
+                        <div class="relative w-full md:w-64">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                            <input type="text" placeholder="Search startups..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <button class="p-2 border border-slate-300 rounded-lg text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="bell"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 card-hover-effect">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-slate-500 font-medium">Total Investment</h3>
+                            <div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
+                                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-slate-900">$1.2M</p>
+                        <p class="text-sm text-green-600 mt-1">+5.2% this month</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 card-hover-effect">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-slate-500 font-medium">Active Investments</h3>
+                            <div class="p-2 bg-green-100 text-green-600 rounded-lg">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-slate-900">8</p>
+                         <p class="text-sm text-slate-500 mt-1">across 4 sectors</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 card-hover-effect">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-slate-500 font-medium">Successful Exits</h3>
+                            <div class="p-2 bg-purple-100 text-purple-600 rounded-lg">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-slate-900">12</p>
+                        <p class="text-sm text-green-600 mt-1">Avg. 5.4x ROI</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <div class="lg:col-span-2 space-y-8">
+                        
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 card-hover-effect">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold text-slate-900">Recommended Startups (AI-Powered)</h3>
+                                <button id="refresh-recommendations" class="p-2 text-slate-500 hover:bg-slate-100 rounded-md">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div id="recommendations-loader" class="text-center py-8">
+                                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                                <p class="mt-2 text-sm text-slate-500">Our AI is finding your next big investment...</p>
+                            </div>
+                            <div id="most-recommended"></div>
+                            <div id="recommendations-list" class="space-y-4">
+                                </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 card-hover-effect">
+                            <h3 class="text-lg font-semibold text-slate-900 mb-4">Analytics & Insights</h3>
+                            <div>
+                                <canvas id="analyticsChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 h-full card-hover-effect">
+                           <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold text-slate-900">Portfolio Companies</h3>
+                                <a href="#" class="text-sm font-medium text-blue-600 hover:underline">View all</a>
+                           </div>
+                           <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <img src="https://placehold.co/40x40/7c3aed/ffffff?text=QL" alt="QuantumLeap" class="w-10 h-10 rounded-lg">
+                                    <div class="flex-1">
+                                        <p class="font-medium text-slate-800">QuantumLeap</p>
+                                        <p class="text-sm text-slate-500">Invested: $250k</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-green-600 text-right">$1.2M</p>
+                                        <p class="text-sm text-slate-500 text-right">Current Value</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <img src="https://placehold.co/40x40/16a34a/ffffff?text=NH" alt="NexusHealth" class="w-10 h-10 rounded-lg">
+                                    <div class="flex-1">
+                                        <p class="font-medium text-slate-800">NexusHealth</p>
+                                        <p class="text-sm text-slate-500">Invested: $100k</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-green-600 text-right">$450k</p>
+                                        <p class="text-sm text-slate-500 text-right">Current Value</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <img src="https://placehold.co/40x40/db2777/ffffff?text=AG" alt="AgriGrow" class="w-10 h-10 rounded-lg">
+                                    <div class="flex-1">
+                                        <p class="font-medium text-slate-800">AgriGrow</p>
+                                        <p class="text-sm text-slate-500">Invested: $500k</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-green-600 text-right">$890k</p>
+                                        <p class="text-sm text-slate-500 text-right">Current Value</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <img src="https://placehold.co/40x40/f59e0b/ffffff?text=FS" alt="FinSphere" class="w-10 h-10 rounded-lg">
+                                    <div class="flex-1">
+                                        <p class="font-medium text-slate-800">FinSphere</p>
+                                        <p class="text-sm text-slate-500">Invested: $75k</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-red-600 text-right">$60k</p>
+                                        <p class="text-sm text-slate-500 text-right">Current Value</p>
+                                    </div>
+                                </div>
+                           </div>
+                           <button class="mt-6 w-full btn-primary text-white font-semibold py-2.5 rounded-lg">
+                               View My Portfolio
+                           </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="apiKeyModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center p-4 z-50 modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl p-8 w-full max-w-md transform transition-all" style="transition: transform 0.3s ease, opacity 0.3s ease;">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Enter Gemini API Key</h3>
+                <button id="closeApiKeyModal" class="p-1 text-slate-400 hover:text-slate-600 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">To power the AI recommendations, please provide your Gemini API key. Your key will be stored securely in your browser's session.</p>
+            <div>
+                 <label for="apiKeyInput" class="text-sm font-medium text-slate-700">API Key</label>
+                 <input type="password" id="apiKeyInput" placeholder="Enter your API key here" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                 <p id="apiKeyError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid API key.</p>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button id="saveApiKeyButton" class="btn-primary text-white font-semibold py-2 px-6 rounded-lg">
+                    Save and Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="analysisModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-50 flex items-center justify-center p-4 z-50 modal-backdrop">
+        <div class="bg-white rounded-xl shadow-2xl p-8 w-full max-w-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="analysisModalTitle" class="text-xl font-bold text-slate-900">AI Due Diligence Report</h3>
+                <button id="closeAnalysisModal" class="p-1 text-slate-400 hover:text-slate-600 rounded-full">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="analysisModalContent" class="prose max-w-none prose-slate overflow-y-auto modal-content">
+                 <div class="text-center py-8">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                    <p class="mt-2 text-sm text-slate-500">✨ Gemini is generating your report...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+
+        const recommendationsLoader = document.getElementById('recommendations-loader');
+        const recommendationsList = document.getElementById('recommendations-list');
+        const refreshButton = document.getElementById('refresh-recommendations');
+        
+        const apiKeyModal = document.getElementById('apiKeyModal');
+        const closeApiKeyModal = document.getElementById('closeApiKeyModal');
+        const saveApiKeyButton = document.getElementById('saveApiKeyButton');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        const apiKeyError = document.getElementById('apiKeyError');
+
+        const analysisModal = document.getElementById('analysisModal');
+        const analysisModalTitle = document.getElementById('analysisModalTitle');
+        const analysisModalContent = document.getElementById('analysisModalContent');
+        const closeAnalysisModal = document.getElementById('closeAnalysisModal');
+        
+        // --- API KEY HANDLING ---
+        // CORRECTED: The API key is now a string literal enclosed in quotes.
+        const PREFILLED_API_KEY = "AIzaSyDR82sOuli1FmW6y9KgRxC2JvCeo5mra7E";
+
+        let userApiKey = PREFILLED_API_KEY || sessionStorage.getItem('geminiApiKey');
+
+        function showApiKeyModal() { apiKeyModal.classList.remove('hidden'); }
+        function hideApiKeyModal() { apiKeyModal.classList.add('hidden'); }
+        function showAnalysisModal() { analysisModal.classList.remove('hidden'); }
+        function hideAnalysisModal() { analysisModal.classList.add('hidden'); }
+
+        function getMatchScoreColor(score) {
+            if (score > 90) return 'bg-green-500';
+            if (score > 80) return 'bg-blue-500';
+            if (score > 70) return 'bg-yellow-500';
+            return 'bg-slate-400';
+        }
+
+        function createLogoUrl(name) {
+            const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const colors = ['7c3aed', '16a34a', 'db2777', '0284c7', 'f59e0b', 'be123c'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            return `https://placehold.co/40x40/${color}/ffffff?text=${initials}`;
+        }
+        
+        function getQueryParams() {
+            const params = {};
+            window.location.search.substring(1).split("&").forEach(pair => {
+                const [key, value] = pair.split("=");
+                if (key) params[decodeURIComponent(key)] = decodeURIComponent(value || "");
+            });
+            return params;
+        }
+        const userPrefs = getQueryParams();
+        
+        async function getAIRecommendations() {
+            if (!userApiKey) {
+                showApiKeyModal();
+                recommendationsLoader.style.display = 'none';
+                recommendationsList.innerHTML = `<p class="text-center text-slate-500">Please enter your Gemini API key to get recommendations.</p>`;
+                return;
+            }
+
+            recommendationsList.innerHTML = '';
+            document.getElementById('most-recommended').innerHTML = '';
+            recommendationsLoader.style.display = 'block';
+            refreshButton.querySelector('svg').classList.add('animate-spin');
+
+            const prompt = `You are an expert venture capital analyst AI. Based on an investor with the following preferences, recommend the top 3 startups to invest in:\n- Industries of Interest: ${userPrefs['industry'] || 'Any'}\n- Preferred Investment Stage: ${userPrefs['stage'] || 'Any'}\n- Ideal Ticket Size: ${userPrefs['ticket-size'] || 'Any'}\n- Risk Profile: ${userPrefs['risk'] || 'Balanced'}\n- Portfolio Constraints/Focus: ${userPrefs['constraints'] || 'None'}\nFor each startup, provide its 'name', 'sector', funding 'stage', and a 'match' score (an integer from 70 to 98) representing how well it aligns with the investor's preferences. Format the entire output as a single, valid JSON array of objects. Do not include any text or markdown formatting before or after the JSON array.`;
+
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${userApiKey}`;
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+
+                if (!response.ok) {
+                    const errorBody = await response.json();
+                    const errorMessage = errorBody?.error?.message || `API request failed with status ${response.status}`;
+                    throw new Error(`Invalid API Key or API Error: ${errorMessage}`);
+                }
+                const result = await response.json();
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text.replace(/```json|```/g, '').trim();
+                
+                if (jsonText) {
+                    const startups = JSON.parse(jsonText);
+                    displayMostRecommended(startups); 
+                    displayRecommendations(startups);
+                } else {
+                    throw new Error("No content received from API. The model may have returned an empty response.");
+                }
+            } catch (error) {
+                console.error("Error fetching recommendations:", error);
+                recommendationsList.innerHTML = `<p class="text-center text-red-500 p-4 bg-red-50 rounded-lg">${error.message}</p>`;
+            } finally {
+                recommendationsLoader.style.display = 'none';
+                refreshButton.querySelector('svg').classList.remove('animate-spin');
+            }
+        }
+        
+        async function getStartupAnalysis(startupName, startupSector) {
+            analysisModalTitle.innerText = `AI Report: ${startupName}`;
+            analysisModalContent.innerHTML = `<div class="text-center py-8"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div><p class="mt-2 text-sm text-slate-500">✨ Gemini is analyzing ${startupName} using Google Search...</p></div>`;
+            showAnalysisModal();
+
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${userApiKey}`;
+            const prompt = `Act as an expert venture capital analyst. Provide a concise due diligence report for the startup "${startupName}", which operates in the "${startupSector}" sector. Use Google Search to find the most current and relevant information. The report should be well-structured and include the following sections in markdown format:\n1. **Company Summary:**\n2. **Market Opportunity:**\n3. **Key Potential Risks:**\n4. **Suggested Founder Questions:**`;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ "google_search": {} }] })
+                });
+
+                if (!response.ok) throw new Error(`API Error: ${response.status}`);
+                
+                const result = await response.json();
+                const reportText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (reportText) {
+                    analysisModalContent.innerHTML = formatMarkdown(reportText);
+                } else {
+                    throw new Error("Failed to generate report.");
+                }
+
+            } catch (error) {
+                console.error("Error fetching analysis:", error);
+                analysisModalContent.innerHTML = `<p class="text-center text-red-500">Could not generate the report. ${error.message}</p>`;
+            }
+        }
+
+        function formatMarkdown(text) {
+             return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/^\* (.*$)/gm, '<li class="ml-4 list-disc">$1</li>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function displayRecommendations(startups) {
+            recommendationsList.innerHTML = ''; 
+            const otherStartups = startups.sort((a, b) => b.match - a.match).slice(1);
+
+            otherStartups.forEach(startup => {
+                const itemHTML = `
+                    <div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors duration-200">
+                        <img src="${createLogoUrl(startup.name)}" alt="${startup.name}" class="w-10 h-10 rounded-lg">
+                        <div class="flex-1">
+                            <p class="font-semibold text-slate-800">${startup.name}</p>
+                            <p class="text-sm text-slate-500">${startup.sector}</p>
+                        </div>
+                        <div class="hidden sm:block sm:w-1/5">
+                            <p class="text-sm text-slate-600 text-center bg-slate-100 px-2 py-1 rounded-md">${startup.stage}</p>
+                        </div>
+                        <div class="w-2/5 sm:w-1/4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-full bg-slate-200 rounded-full h-2">
+                                    <div class="${getMatchScoreColor(startup.match)} h-2 rounded-full" style="width: ${startup.match}%"></div>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-700">${startup.match}%</span>
+                            </div>
+                            <p class="text-xs text-slate-500 text-center mt-1">Match Score</p>
+                        </div>
+                        <button data-name="${startup.name}" data-sector="${startup.sector}" class="analyze-btn bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold py-2 px-3 rounded-lg transition-colors">Analyze ✨</button>
+                    </div>
+                `;
+                recommendationsList.innerHTML += itemHTML;
+            });
+        }
+        
+        function displayMostRecommended(startups) {
+            if (!Array.isArray(startups) || startups.length === 0) return;
+            const top = startups.reduce((a, b) => (a.match > b.match ? a : b));
+            const mostRecommendedDiv = document.getElementById('most-recommended');
+            
+            mostRecommendedDiv.innerHTML = `
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 flex flex-wrap items-center gap-4">
+                    <img src="${createLogoUrl(top.name)}" alt="${top.name}" class="w-12 h-12 rounded-lg">
+                    <div class="flex-1 min-w-[150px]">
+                        <p class="text-sm font-bold text-green-800">Top Recommendation</p>
+                        <p class="text-lg font-bold text-slate-900">${top.name}</p>
+                        <p class="text-sm text-green-700">${top.sector} &mdash; ${top.stage}</p>
+                    </div>
+                    <div class="flex flex-col items-center p-2 bg-white rounded-lg shadow-sm">
+                         <span class="text-lg text-green-700 font-bold">${top.match}%</span>
+                         <span class="text-xs text-slate-500">Match Score</span>
+                    </div>
+                     <button data-name="${top.name}" data-sector="${top.sector}" class="analyze-btn bg-green-600 text-white hover:bg-green-700 text-sm font-semibold py-2 px-4 rounded-lg transition-colors">Analyze ✨</button>
+                </div>
+            `;
+            mostRecommendedDiv.querySelector('.analyze-btn').addEventListener('click', (e) => {
+                 const name = e.currentTarget.dataset.name;
+                 const sector = e.currentTarget.dataset.sector;
+                 getStartupAnalysis(name, sector);
+            });
+        }
+        
+        saveApiKeyButton.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            if (key) {
+                userApiKey = key;
+                sessionStorage.setItem('geminiApiKey', key);
+                hideApiKeyModal();
+                apiKeyError.classList.add('hidden');
+                getAIRecommendations();
+            } else {
+                apiKeyError.classList.remove('hidden');
+            }
+        });
+
+        closeApiKeyModal.addEventListener('click', hideApiKeyModal);
+        closeAnalysisModal.addEventListener('click', hideAnalysisModal);
+        refreshButton.addEventListener('click', getAIRecommendations);
+        
+        recommendationsList.addEventListener('click', (e) => {
+            const button = e.target.closest('.analyze-btn');
+            if (button) {
+                const name = button.dataset.name;
+                const sector = button.dataset.sector;
+                getStartupAnalysis(name, sector);
+            }
+        });
+        
+        if (userApiKey) {
+            getAIRecommendations();
+        } else {
+            showApiKeyModal();
+            recommendationsLoader.style.display = 'none';
+            recommendationsList.innerHTML = `<p class="text-center text-slate-500">Please provide an API key to generate AI-powered recommendations.</p>`;
+        }
+
+        const ctx = document.getElementById('analyticsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'New Investments ($k)',
+                    data: [120, 190, 300, 500, 200, 350, 450],
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                }, {
+                    label: 'Exits ($k)',
+                    data: [50, 80, 100, 150, 90, 120, 200],
+                    backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                    borderColor: 'rgba(16, 185, 129, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#e2e8f0' },
+                        ticks: { color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#64748b' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            boxWidth: 12,
+                            color: '#334155'
+                        }
+                    }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>

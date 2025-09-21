@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Onboarding - InnovateX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Custom Tailwind CSS configuration
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-blue': '#0052FF',
+                        'custom-green': '#ADFF2F',
+                        'dark-bg': '#111827',
+                        'card-bg': '#1F2937',
+                        'border-color': '#374151',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+        }
+        
+        .file-input-label {
+            cursor: pointer;
+            border: 2px dashed #475569;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .file-input-label:hover {
+            border-color: #0052FF;
+            background: rgba(0, 82, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 82, 255, 0.3);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #0052FF 0%, #ADFF2F 100%);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 82, 255, 0.5);
+        }
+        
+        /* Glowing effects */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(0, 82, 255, 0.3);
+        }
+        
+        .glow-green {
+            box-shadow: 0 0 20px rgba(173, 255, 47, 0.3);
+        }
+        
+        /* Enhanced form styling */
+        .form-step {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+        
+        .form-step:hover {
+            box-shadow: 0 0 30px rgba(0, 82, 255, 0.2);
+        }
+        
+        /* Button enhancements */
+        .btn-primary {
+            background: linear-gradient(135deg, #0052FF 0%, #3b82f6 100%);
+            box-shadow: 0 4px 15px rgba(0, 82, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 82, 255, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #ADFF2F 0%, #84cc16 100%);
+            box-shadow: 0 4px 15px rgba(173, 255, 47, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(173, 255, 47, 0.4);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+    
+    <header class="bg-slate-800/50 backdrop-blur-lg border-b border-slate-600/50 glow-blue">
+        <div class="max-w-4xl mx-auto px-4 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/40x40/0052FF/ffffff?text=IX" alt="Platform Logo" class="w-10 h-10 rounded-lg">
+                    <h1 class="text-2xl font-bold">InnovateX</h1>
+                </div>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                </a>
+            </div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Startup Onboarding</h2>
+                    <p class="text-slate-300">Tell us about your startup to connect with the right investors</p>
+                </div>
+                <div class="text-sm text-slate-400">
+                    Step <span id="current-step">1</span> of <span id="total-steps">4</span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <div class="w-full bg-border-color rounded-full h-2">
+                    <div class="progress-bar" id="progress-bar" style="width: 25%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <form id="startup-form" class="space-y-8">
+            
+            <div class="form-step" data-step="1">
+                <div class="bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl border border-slate-600/50 glow-blue">
+                    <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Company Information</h3>
+                    <p class="text-slate-300 mb-8">Let's start with the basics about your company.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="company_name" class="block text-sm font-medium text-slate-300 mb-2">Company Name *</label>
+                            <input type="text" id="company_name" name="company_name" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="e.g., InnovateX Technologies">
+                        </div>
+                        
+                        <div>
+                            <label for="founded_year" class="block text-sm font-medium text-slate-300 mb-2">Founded Year *</label>
+                            <input type="number" id="founded_year" name="founded_year" required min="1900" max="2025" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="2022">
+                        </div>
+                        
+                        <div>
+                            <label for="headquarters" class="block text-sm font-medium text-slate-300 mb-2">Headquarters *</label>
+                            <input type="text" id="headquarters" name="headquarters" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="Gurugram, India">
+                        </div>
+                        
+                        <div>
+                            <label for="industry" class="block text-sm font-medium text-slate-300 mb-2">Industry *</label>
+                            <select id="industry" name="industry" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Industry</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Fintech">Fintech</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="E-commerce">E-commerce</option>
+                                <option value="SaaS">SaaS</option>
+                                <option value="AI/ML">AI/ML</option>
+                                <option value="Biotech">Biotech</option>
+                                <option value="CleanTech">CleanTech</option>
+                                <option value="EdTech">EdTech</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label for="company_description" class="block text-sm font-medium text-slate-300 mb-2">Company Description *</label>
+                            <textarea id="company_description" name="company_description" required rows="4" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="Describe what your company does, your mission, and what makes you unique..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step hidden" data-step="2">
+                <div class="bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl border border-slate-600/50 glow-blue">
+                    <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Funding & Business Details</h3>
+                    <p class="text-slate-300 mb-8">Help investors understand your funding stage and business model.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="funding_stage" class="block text-sm font-medium text-slate-300 mb-2">Funding Stage *</label>
+                            <select id="funding_stage" name="funding_stage" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Funding Stage</option>
+                                <option value="Pre-Seed">Pre-Seed</option>
+                                <option value="Seed">Seed</option>
+                                <option value="Series A">Series A</option>
+                                <option value="Series B">Series B</option>
+                                <option value="Series C">Series C</option>
+                                <option value="Growth">Growth</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="revenue_stage" class="block text-sm font-medium text-slate-300 mb-2">Revenue Stage</label>
+                            <select id="revenue_stage" name="revenue_stage" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Revenue Stage</option>
+                                <option value="Pre-Revenue">Pre-Revenue</option>
+                                <option value="Early Revenue">Early Revenue</option>
+                                <option value="Revenue Generating">Revenue Generating</option>
+                                <option value="Profitable">Profitable</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="monthly_revenue" class="block text-sm font-medium text-slate-300 mb-2">Monthly Revenue (USD)</label>
+                            <input type="number" id="monthly_revenue" name="monthly_revenue" min="0" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="50000">
+                        </div>
+                        
+                        <div>
+                            <label for="funding_amount" class="block text-sm font-medium text-slate-300 mb-2">Funding Amount Sought (USD)</label>
+                            <input type="number" id="funding_amount" name="funding_amount" min="0" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="1000000">
+                        </div>
+                        
+                        <div>
+                            <label for="team_size" class="block text-sm font-medium text-slate-300 mb-2">Team Size *</label>
+                            <select id="team_size" name="team_size" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Team Size</option>
+                                <option value="1-5">1-5 employees</option>
+                                <option value="6-10">6-10 employees</option>
+                                <option value="11-25">11-25 employees</option>
+                                <option value="26-50">26-50 employees</option>
+                                <option value="51-100">51-100 employees</option>
+                                <option value="100+">100+ employees</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="business_model" class="block text-sm font-medium text-slate-300 mb-2">Business Model</label>
+                            <select id="business_model" name="business_model" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Business Model</option>
+                                <option value="B2B">B2B</option>
+                                <option value="B2C">B2C</option>
+                                <option value="B2B2C">B2B2C</option>
+                                <option value="Marketplace">Marketplace</option>
+                                <option value="Subscription">Subscription</option>
+                                <option value="Freemium">Freemium</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step hidden" data-step="3">
+                 <div class="bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl border border-slate-600/50 glow-blue">
+                    <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Team & Product</h3>
+                    <p class="text-slate-300 mb-8">Introduce your core team and product.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="product_stage" class="block text-sm font-medium text-slate-300 mb-2">Product Stage *</label>
+                            <select id="product_stage" name="product_stage" required class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue">
+                                <option value="">Select Product Stage</option>
+                                <option value="Idea">Idea/Concept</option>
+                                <option value="Prototype">Prototype</option>
+                                <option value="MVP">MVP</option>
+                                <option value="Beta">Beta</option>
+                                <option value="Launched">Launched</option>
+                                <option value="Scaling">Scaling</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="customer_count" class="block text-sm font-medium text-slate-300 mb-2">Number of Customers</label>
+                            <input type="number" id="customer_count" name="customer_count" min="0" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 focus:ring-custom-blue focus:border-custom-blue" placeholder="1000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step hidden" data-step="4">
+                <div class="bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl border border-slate-600/50 glow-blue">
+                    <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Documents & Final Details</h3>
+                    <p class="text-slate-300 mb-8">Upload your pitch deck to complete the process.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Upload Pitch Deck *</label>
+                            <label for="pitch_deck" class="file-input-label">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 mb-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                                <span class="text-slate-400">Click to upload or drag and drop</span>
+                                <span class="text-xs text-slate-500">PDF, PPTX, or KEY (max 20MB)</span>
+                            </label>
+                            <input type="file" id="pitch_deck" name="pitch_deck" required accept=".pdf,.pptx,.key" class="hidden">
+                        </div>
+                        
+                        <div class="bg-dark-bg/50 p-4 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" id="terms_agreement" name="terms_agreement" required class="mt-1 h-4 w-4 rounded border-gray-300 text-custom-blue focus:ring-custom-blue">
+                                <label for="terms_agreement" class="text-sm text-slate-300">
+                                    I agree to the <a href="#" class="text-custom-blue hover:underline">Terms of Service</a> and <a href="#" class="text-custom-blue hover:underline">Privacy Policy</a>.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <button type="button" id="prev-btn" class="bg-slate-600 hover:bg-slate-500 text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 hidden">
+                    Previous
+                </button>
+                <div class="flex gap-4 ml-auto">
+                    <button type="button" id="next-btn" class="btn-primary text-white font-semibold py-3 px-6 rounded-lg">
+                        Next Step
+                    </button>
+                    <button type="submit" id="submit-btn" class="btn-success text-dark-bg font-semibold py-3 px-6 rounded-lg hidden">
+                        Submit for Verification
+                    </button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <div id="verification-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-slate-800/90 backdrop-blur-lg rounded-2xl p-8 max-w-md w-full transform transition-transform duration-300 scale-95 border border-slate-600/50 text-center glow-green">
+            <div class="mb-6">
+                <div class="bg-custom-green/20 p-4 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-custom-green">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">Verification Successful!</h3>
+                <p class="text-slate-400">Your startup profile is being processed. You will now be redirected to your dashboard.</p>
+            </div>
+            <button id="go-to-dashboard" class="btn-primary text-white font-semibold py-3 px-6 rounded-lg w-full">
+                Go to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentStep = 1;
+            const totalSteps = 4;
+            const form = document.getElementById('startup-form');
+            const steps = document.querySelectorAll('.form-step');
+            const progressBar = document.getElementById('progress-bar');
+            const currentStepSpan = document.getElementById('current-step');
+            const totalStepsSpan = document.getElementById('total-steps');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            totalStepsSpan.textContent = totalSteps;
+            updateStepDisplay();
+
+            function updateStepDisplay() {
+                steps.forEach(step => step.classList.add('hidden'));
+                document.querySelector(`[data-step="${currentStep}"]`).classList.remove('hidden');
+                
+                const progress = (currentStep / totalSteps) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                currentStepSpan.textContent = currentStep;
+                
+                prevBtn.classList.toggle('hidden', currentStep === 1);
+                nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+                submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+            }
+
+            function validateCurrentStep() {
+                const currentStepElement = document.querySelector(`[data-step="${currentStep}"]`);
+                const requiredFields = currentStepElement.querySelectorAll('[required]');
+                
+                for (let field of requiredFields) {
+                    if (!field.value.trim()) {
+                        field.focus();
+                        // You can add a visual indication for the user here
+                        field.classList.add('border-red-500');
+                        setTimeout(() => field.classList.remove('border-red-500'), 2000);
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            nextBtn.addEventListener('click', function() {
+                if (validateCurrentStep()) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateStepDisplay();
+                    }
+                }
+            });
+
+            prevBtn.addEventListener('click', function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateStepDisplay();
+                }
+            });
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateCurrentStep()) return;
+
+                // **SAVE DATA TO LOCALSTORAGE**
+                const formData = new FormData(form);
+                const startupData = Object.fromEntries(formData.entries());
+                localStorage.setItem('startupData', JSON.stringify(startupData));
+                
+                submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-dark-bg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Submitting...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    showVerificationSuccess();
+                }, 2000);
+            });
+
+            function showVerificationSuccess() {
+                const modal = document.getElementById('verification-modal');
+                modal.classList.remove('hidden');
+                setTimeout(() => window.location.href = 'startup_dashboard.html', 2000);
+            }
+
+            document.getElementById('go-to-dashboard').addEventListener('click', function() {
+                window.location.href = 'startup_dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>

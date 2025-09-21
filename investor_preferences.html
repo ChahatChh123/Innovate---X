@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Preferences - Investor Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Customizing tailwind colors to match the logo */
+        .bg-logo-blue { background-color: #0052FF; }
+        .hover\:bg-logo-blue-dark:hover { background-color: #0041CC; }
+        .focus\:ring-logo-blue:focus { --tw-ring-color: #0052FF; }
+        
+        .bg-logo-green { background-color: #ADFF2F; }
+        .hover\:bg-logo-green-dark:hover { background-color: #8BC34A; }
+        .focus\:ring-logo-green:focus { --tw-ring-color: #ADFF2F; }
+
+        .border-logo-green { border-color: #ADFF2F; }
+        .text-logo-green { color: #ADFF2F; }
+        .accent-logo-green { accent-color: #ADFF2F; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <!-- Investor Preferences Container -->
+    <div class="bg-gray-800 border border-gray-700 p-8 sm:p-10 rounded-xl shadow-2xl w-full max-w-2xl text-left">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+             <div class="mb-6 flex justify-center">
+                <img src="assets/logo.png" alt="InnovateX Logo" class="w-20 h-20">
+            </div>
+            <h1 class="text-3xl font-bold text-logo-green">Hello!</h1>
+            <p class="text-gray-400 mt-2">Let's start by knowing about your preferences.</p>
+        </div>
+
+        <!-- Preferences Form that now correctly navigates -->
+        <form action="Investor_Dashboard_UI.html" method="GET" class="space-y-8">
+            <!-- Industry Preference -->
+            <div>
+                <label class="block text-lg font-semibold text-gray-200 mb-3">Preferred Industries</label>
+                <div id="industry-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">FinTech</span></label>
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">HealthTech</span></label>
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">SaaS</span></label>
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">AI/ML</span></label>
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">E-commerce</span></label>
+                    <label class="flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer"><input type="checkbox" class="h-5 w-5 rounded accent-logo-green"><span class="text-gray-300">Web3</span></label>
+                </div>
+                <div class="mt-4 flex gap-4">
+                    <input type="text" id="custom-industry-input" class="flex-grow bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-logo-green focus:border-logo-green sm:text-sm" placeholder="Add your own industry...">
+                    <button type="button" id="add-industry-btn" class="bg-logo-blue hover:bg-logo-blue-dark text-white font-semibold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">Add</button>
+                </div>
+            </div>
+
+            <!-- Stage Preference -->
+            <div>
+                <label for="stage" class="block text-lg font-semibold text-gray-200 mb-3">Investment Stage</label>
+                <select id="stage" name="stage" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-3 px-4 text-white focus:outline-none focus:ring-logo-green focus:border-logo-green sm:text-sm">
+                    <option>Pre-seed</option>
+                    <option>Seed</option>
+                    <option>Series A</option>
+                    <option>Series B</option>
+                    <option>Growth</option>
+                </select>
+            </div>
+
+            <!-- Ticket Size -->
+            <div>
+                <label for="ticket-size" class="block text-lg font-semibold text-gray-200 mb-3">Typical Ticket Size (Indian Rupees)</label>
+                <input type="range" id="ticket-size" name="ticket-size" min="1000000" max="100000000" step="100000" value="50000000" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-logo-green" oninput="updateTicketValue(this.value)">
+                <div class="text-center text-gray-400 mt-2" id="ticket-value"></div>
+            </div>
+
+            <!-- Risk Profile -->
+            <div>
+                 <label class="block text-lg font-semibold text-gray-200 mb-3">Risk Profile</label>
+                 <div class="flex space-x-4">
+                    <label class="flex-1 text-center bg-gray-700 p-3 rounded-lg cursor-pointer transition-colors font-medium"><input type="radio" name="risk" value="low" class="sr-only"><span>Low</span></label>
+                    <label class="flex-1 text-center bg-gray-700 p-3 rounded-lg cursor-pointer transition-colors font-medium"><input type="radio" name="risk" value="medium" class="sr-only" checked><span>Medium</span></label>
+                    <label class="flex-1 text-center bg-gray-700 p-3 rounded-lg cursor-pointer transition-colors font-medium"><input type="radio" name="risk" value="high" class="sr-only"><span>High</span></label>
+                 </div>
+            </div>
+            
+            <!-- Portfolio Constraints -->
+             <div>
+                <label for="constraints" class="block text-lg font-semibold text-gray-200 mb-3">Portfolio Constraints</label>
+                <textarea id="constraints" name="constraints" rows="3" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-logo-green focus:border-logo-green sm:text-sm" placeholder="e.g., No more than 20% in any single industry, avoid investments in..."></textarea>
+            </div>
+
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-4">
+                <a href="login.html" class="w-full sm:w-auto text-center text-gray-400 hover:text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                    Back to Login
+                </a>
+                <button type="submit" class="w-full sm:w-auto flex-grow bg-logo-blue hover:bg-logo-blue-dark text-white font-semibold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-logo-blue focus:ring-opacity-50 shadow-lg">
+                    Save Preferences
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function updateTicketValue(val) {
+            const formatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+            });
+            document.getElementById('ticket-value').textContent = formatter.format(val);
+        }
+        
+        // Add custom industry logic
+        document.getElementById('add-industry-btn').addEventListener('click', function() {
+            const input = document.getElementById('custom-industry-input');
+            const industryName = input.value.trim();
+            if (industryName) {
+                const grid = document.getElementById('industry-grid');
+                const newIndustryLabel = document.createElement('label');
+                newIndustryLabel.className = 'flex items-center space-x-3 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 cursor-pointer';
+                newIndustryLabel.innerHTML = `<input type="checkbox" class="h-5 w-5 rounded accent-logo-green" checked><span class="text-gray-300">${industryName}</span>`;
+                grid.appendChild(newIndustryLabel);
+                input.value = ''; // Clear input field
+            }
+        });
+
+        // Risk profile selection logic
+        const riskRadios = document.querySelectorAll('input[name="risk"]');
+        function updateRiskSelection() {
+            riskRadios.forEach(radio => {
+                const label = radio.parentElement;
+                if (radio.checked) {
+                    label.classList.add('bg-logo-green', 'text-black');
+                    label.classList.remove('bg-gray-700');
+                } else {
+                    label.classList.remove('bg-logo-green', 'text-black');
+                    label.classList.add('bg-gray-700');
+                }
+            });
+        }
+        riskRadios.forEach(radio => radio.addEventListener('change', updateRiskSelection));
+
+        // Initialize page state on load
+        updateTicketValue(document.getElementById('ticket-size').value);
+        updateRiskSelection();
+    </script>
+</body>
+</html>
+

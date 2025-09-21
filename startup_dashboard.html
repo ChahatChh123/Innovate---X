@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Dashboard - InnovateX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Custom Tailwind CSS configuration
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-blue': '#0052FF',
+                        'custom-green': '#ADFF2F',
+                        'dark-bg': '#111827',
+                        'card-bg': '#1F2937',
+                        'border-color': '#374151',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        /* Glowing effects */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(0, 82, 255, 0.3);
+        }
+        
+        .glow-green {
+            box-shadow: 0 0 20px rgba(173, 255, 47, 0.3);
+        }
+        
+        /* Enhanced card styling */
+        .dashboard-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            box-shadow: 0 0 30px rgba(0, 82, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Button enhancements */
+        .btn-primary {
+            background: linear-gradient(135deg, #0052FF 0%, #3b82f6 100%);
+            box-shadow: 0 4px 15px rgba(0, 82, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 82, 255, 0.4);
+        }
+
+        /* Modal styles */
+        .modal-content {
+            max-height: 80vh;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div class="p-4 sm:p-6 lg:p-8">
+        <div id="verification-banner" class="bg-custom-green/10 border border-custom-green/30 p-4 mb-6 rounded-lg glow-green">
+            <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-custom-green"><polyline points="20 6 9 17 4 12"/></svg>
+                <div>
+                    <p class="font-semibold text-custom-green">Startup Verified</p>
+                    <p class="text-sm text-slate-400">Your startup has been successfully verified and is now visible to investors.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex min-h-screen">
+            <aside class="w-64 bg-slate-800/50 backdrop-blur-lg p-6 hidden md:block border-r border-slate-600/50 rounded-2xl">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://placehold.co/40x40/0052FF/ffffff?text=IX" alt="Platform Logo" class="w-10 h-10 rounded-lg">
+                    <h1 class="text-xl font-bold">InnovateX</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="flex items-center gap-3 py-3 px-4 text-slate-300 hover:bg-custom-blue hover:text-white rounded-lg transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a></li>
+                        <li><a href="#" class="flex items-center gap-3 py-3 px-4 bg-custom-blue text-white rounded-lg transition-colors mt-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</a></li>
+                        <li><a href="#" class="flex items-center gap-3 py-3 px-4 text-slate-300 hover:bg-custom-blue hover:text-white rounded-lg transition-colors mt-8"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="flex-1 md:pl-8">
+                <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">Welcome Back, <span id="company-name-display">Startup</span> 👋</h2>
+                        <p class="text-slate-300 mt-1">Here's what's happening with your startup profile today.</p>
+                    </div>
+                     <div class="flex items-center gap-4 mt-4 sm:mt-0">
+                        <p class="text-sm text-slate-300">Profile: <span class="font-bold text-custom-green" id="profile-completion">0%</span></p>
+                        <p class="text-sm text-slate-300">Investors: <span class="font-bold text-white" id="investors-reached">0</span></p>
+                        <p class="text-sm text-slate-300">Score: <span class="font-bold text-custom-green" id="latest-score">0</span></p>
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="dashboard-card p-6 rounded-2xl glow-blue">
+                            <h3 class="text-lg font-semibold mb-4">Your Startup Scorecard</h3>
+                            <div class="flex flex-col sm:flex-row items-center gap-6">
+                                <div class="relative">
+                                    <svg class="w-32 h-32" id="score-ring">
+                                        <circle class="text-border-color" stroke-width="10" stroke="currentColor" fill="transparent" r="54" cx="64" cy="64"/>
+                                        <circle class="text-custom-green progress-ring-circle" stroke-width="10" stroke="currentColor" fill="transparent" r="54" cx="64" cy="64"/>
+                                    </svg>
+                                    <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl font-bold" id="score-display">0</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-x-6 gap-y-4 flex-1">
+                                     <div class="flex items-center gap-2">
+                                        <span id="business-score-icon" class="p-1.5 rounded-full"></span>
+                                        <div>
+                                            <p class="text-sm text-slate-400">Business Score</p>
+                                            <p class="font-semibold" id="business-score">N/A</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span id="growth-score-icon" class="p-1.5 rounded-full"></span>
+                                        <div>
+                                            <p class="text-sm text-slate-400">Growth Score</p>
+                                            <p class="font-semibold" id="growth-score">N/A</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span id="risk-score-icon" class="p-1.5 rounded-full"></span>
+                                        <div>
+                                            <p class="text-sm text-slate-400">Risk Score</p>
+                                            <p class="font-semibold" id="risk-score">N/A</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn-primary text-white font-semibold py-3 px-6 rounded-lg w-full sm:w-auto">Update Deck</button>
+                            </div>
+                        </div>
+                         <div class="dashboard-card p-6 rounded-2xl border border-custom-blue/50 glow-blue">
+                            <div class="flex items-center gap-3 mb-4">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-custom-blue"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                                <h3 class="text-lg font-semibold">AI-Powered Assistance</h3>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4">Get AI-powered tips on how to improve your startup's profile to attract more investors.</p>
+                            <button id="analyse-profile-btn" class="btn-primary text-white font-semibold py-3 px-6 rounded-lg w-full">
+                                Analyse Profile ✨
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="dashboard-card p-6 rounded-2xl glow-blue">
+                            <h3 class="text-lg font-semibold mb-4">Investor Engagement</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-3 bg-dark-bg/50 rounded-lg">
+                                    <p>New Requests</p>
+                                    <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">3</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 bg-dark-bg/50 rounded-lg">
+                                    <p>Deck Views</p>
+                                    <span class="text-slate-400 font-medium">124</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <div id="apiKeyModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800/90 backdrop-blur-lg rounded-2xl p-8 max-w-md w-full border border-slate-600/50">
+            <h3 class="text-xl font-bold text-white mb-2">Enter Gemini API Key</h3>
+            <p class="text-slate-400 mb-4">To enable AI analysis, please provide your Google Gemini API key.</p>
+            <input type="password" id="apiKeyInput" placeholder="Enter your API key" class="w-full bg-dark-bg border border-border-color rounded-lg p-3 text-white focus:ring-custom-blue focus:border-custom-blue">
+            <div class="flex justify-end gap-4 mt-6">
+                <button id="closeApiKeyModal" class="bg-slate-600 hover:bg-slate-500 text-white font-semibold py-2 px-4 rounded-lg">Cancel</button>
+                <button id="saveApiKeyButton" class="btn-primary text-white font-semibold py-2 px-4 rounded-lg">Save & Analyse</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="analysisModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800/90 backdrop-blur-lg rounded-2xl p-8 max-w-2xl w-full border border-slate-600/50">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-white">AI Profile Analysis</h3>
+                <button id="closeAnalysisModal" class="text-slate-400 hover:text-white">&times;</button>
+            </div>
+            <div id="analysis-content" class="prose prose-invert prose-p:text-slate-300 prose-strong:text-white prose-headings:text-custom-green text-slate-300 modal-content overflow-y-auto">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let userApiKey = sessionStorage.getItem('geminiApiKey');
+            let startupData; // Make startupData globally accessible within this script
+
+            const apiKeyModal = document.getElementById('apiKeyModal');
+            const analysisModal = document.getElementById('analysisModal');
+
+            // --- DATA LOADING ---
+            function loadStartupData() {
+                const savedDataJSON = localStorage.getItem('startupData');
+                if (savedDataJSON) {
+                    const formData = JSON.parse(savedDataJSON);
+                    let score = 50;
+                    if (formData.monthly_revenue > 10000) score += 15;
+                    if (formData.customer_count > 100) score += 10;
+                    if (['Series A', 'Series B', 'Series C', 'Growth'].includes(formData.funding_stage)) score += 10;
+                    
+                    startupData = { ...formData, latest_score: Math.min(score, 95) }; // Store all form data
+
+                    document.getElementById('company-name-display').textContent = startupData.company_name || "Your Startup";
+                    document.getElementById('latest-score').textContent = startupData.latest_score;
+                    document.getElementById('score-display').textContent = startupData.latest_score;
+                    // ... (rest of the UI updates)
+                } else {
+                    // Fallback data
+                    startupData = { company_name: "InnovateX (Sample)", latest_score: 76 };
+                    document.getElementById('company-name-display').textContent = startupData.company_name;
+                    document.getElementById('latest-score').textContent = startupData.latest_score;
+                    document.getElementById('score-display').textContent = startupData.latest_score;
+                }
+                 updateProgressRing(startupData.latest_score);
+            }
+            
+            function updateProgressRing(scoreValue) {
+                const circle = document.querySelector('.progress-ring-circle');
+                if(circle) {
+                    const radius = circle.r.baseVal.value;
+                    const circumference = radius * 2 * Math.PI;
+                    circle.style.strokeDasharray = `${circumference} ${circumference}`;
+                    const offset = circumference - (scoreValue / 100) * circumference;
+                    setTimeout(() => circle.style.strokeDashoffset = offset, 100);
+                }
+            }
+
+            // --- MODAL HANDLING ---
+            function showModal(modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+            function hideModal(modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+            
+            document.getElementById('closeApiKeyModal').addEventListener('click', () => hideModal(apiKeyModal));
+            document.getElementById('closeAnalysisModal').addEventListener('click', () => hideModal(analysisModal));
+            document.getElementById('saveApiKeyButton').addEventListener('click', () => {
+                const key = document.getElementById('apiKeyInput').value;
+                if (key) {
+                    userApiKey = key;
+                    sessionStorage.setItem('geminiApiKey', key);
+                    hideModal(apiKeyModal);
+                    getAIProfileAnalysis(); // Proceed with analysis
+                }
+            });
+
+            // --- AI ANALYSIS ---
+            document.getElementById('analyse-profile-btn').addEventListener('click', getAIProfileAnalysis);
+
+            async function getAIProfileAnalysis() {
+                if (!userApiKey) {
+                    showModal(apiKeyModal);
+                    return;
+                }
+                
+                showModal(analysisModal);
+                const analysisContent = document.getElementById('analysis-content');
+                analysisContent.innerHTML = `<div class="text-center p-4">Loading AI analysis...</div>`;
+
+                const prompt = `You are an expert venture capital analyst who helps startups improve their profiles. Based on the following JSON data for a startup, provide a concise, actionable analysis in markdown format. The analysis should include two sections: ### Strengths to Highlight (pointing out what's good to mention to investors) and ### Areas for Improvement (giving specific, actionable tips on what to clarify or improve). Here is the startup's data: \n\n ${JSON.stringify(startupData)}`;
+                
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${userApiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                    }
+                    const result = await response.json();
+                    const analysisText = result.candidates[0].content.parts[0].text;
+                    
+                    // Simple markdown to HTML conversion
+                    const formattedHtml = analysisText
+                        .replace(/### (.*)/g, '<h3>$1</h3>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/^\* (.*$)/gm, '<li class="ml-4 list-disc">$1</li>')
+                        .replace(/\n/g, '<br>');
+
+                    analysisContent.innerHTML = formattedHtml;
+
+                } catch (error) {
+                    analysisContent.innerHTML = `<p class="text-red-400">Failed to get analysis. Please check your API key or network connection. Error: ${error.message}</p>`;
+                }
+            }
+
+            // Initial Load
+            loadStartupData();
+        });
+    </script>
+</body>
+</html>
